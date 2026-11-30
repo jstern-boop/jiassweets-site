@@ -13,7 +13,7 @@ FACEBOOK = 'https://www.facebook.com/jiassweets'
 
 PRODUCTS = [
     # slug, name, price, image
-    ('custom-connections', 'Custom Connections', '25.00', 'prod-custom-connections.webp'),
+    ('custom-connections', 'Custom Connections', '25.00', 'prod-custom-connections-2.webp'),
     ('events-favor', 'Events Favor', '50.00', 'prod-events-favor.webp'),
     ('fudge', 'Fudge', '15.00', 'prod-fudge.webp'),
     ('gift-boxes', 'Gift Boxes', '50.00', 'prod-gift-boxes.webp'),
@@ -223,7 +223,7 @@ def build():
     # Services
     serv = f'''{banner("Services")}
 <section class="split band"><div class="wrap">
-  <div class="media"><img src="images/prod-custom-connections.webp" alt="Custom favor bag with Jia's Sweets label" width="900" height="793"></div>
+  <div class="media"><img src="images/prod-custom-connections-2.webp" alt="Custom favor bag with Jia's Sweets label" width="900" height="793"></div>
   <div>{heading("What we", "do", "Custom sweets for every occasion and celebration.", center=False)}
     {todo("F", "Each service Jia offers (for example: wedding and shower favors, corporate gifts, holiday boxes), with minimum order and lead time.")}
     <p style="margin-top:20px"><a class="btn" href="contact.html">Request a quote</a></p></div>
