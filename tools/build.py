@@ -4,13 +4,13 @@ Island Pixel Studios. Keep this file with the site repo (gen.py was lost once)."
 import os, html
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs')
-VER = '4'          # bump after CSS/JS changes so phones reload
+VER = '5'          # bump after CSS/JS changes so phones reload
 NOINDEX = True     # True until launch
 
 PHONE1, PHONE2 = '631-278-1700', '631-839-0948'
 EMAIL = 'jiassweets@gmail.com'
 WEB3FORMS_KEY = 'a25bf805-3401-400f-a1c9-fcb11a24a60d'  # Jia's Sweets - Contact form (public by design)
-FORM_LIVE = False   # True once jiassweets@gmail.com is verified in Web3Forms and set as the recipient
+FORM_LIVE = True   # True once jiassweets@gmail.com is verified in Web3Forms and set as the recipient
 FACEBOOK = 'https://www.facebook.com/jiassweets'
 
 PRODUCTS = [
