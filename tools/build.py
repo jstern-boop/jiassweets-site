@@ -4,11 +4,11 @@ Island Pixel Studios. Keep this file with the site repo (gen.py was lost once)."
 import os, html
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs')
-VER = '5'          # bump after CSS/JS changes so phones reload
+VER = '6'          # bump after CSS/JS changes so phones reload
 NOINDEX = True     # True until launch
 
 PHONE1, PHONE2 = '631-278-1700', '631-839-0948'
-EMAIL = 'jiassweets@gmail.com'
+EMAIL = 'jiassweets@gmail.com'   # NOT shown on the site (Jason, Dec 1); contact form only
 WEB3FORMS_KEY = 'a25bf805-3401-400f-a1c9-fcb11a24a60d'  # Jia's Sweets - Contact form (public by design)
 FORM_LIVE = True   # True once jiassweets@gmail.com is verified in Web3Forms and set as the recipient
 FACEBOOK = 'https://www.facebook.com/jiassweets'
@@ -66,7 +66,7 @@ def page(fname, title, desc, body, current=None):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Satisfy&display=swap">
 <link rel="stylesheet" href="css/site.css?v={VER}">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jia's Sweets","description":"Handcrafted fudge, party favors and gift boxes made by hand on Long Island.","url":"https://jiassweets.com/","telephone":"+1-{PHONE1}","email":"{EMAIL}","areaServed":"Long Island, NY","image":"https://jiassweets.com/images/logo.png","sameAs":["{FACEBOOK}"]}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jia's Sweets","description":"Handcrafted fudge, party favors and gift boxes made by hand on Long Island.","url":"https://jiassweets.com/","telephone":"+1-{PHONE1}","areaServed":"Long Island, NY","image":"https://jiassweets.com/images/logo.png","sameAs":["{FACEBOOK}"]}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -76,7 +76,6 @@ def page(fname, title, desc, body, current=None):
     <a href="{tel(PHONE2)}">{ICON['phone']}{PHONE2}</a>
   </span>
   <span class="extra">
-    <a href="mailto:{EMAIL}">{ICON['mail']}{EMAIL}</a>
     <a href="contact.html">{ICON['pin']}Servicing Long Island</a>
     <a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Jia's Sweets on Facebook">{ICON['fb']}Facebook</a>
   </span>
@@ -106,7 +105,6 @@ def page(fname, title, desc, body, current=None):
     <div><h2>Contact us</h2><ul>
       <li><a class="nowrap" href="{tel(PHONE1)}">{PHONE1}</a></li>
       <li><a class="nowrap" href="{tel(PHONE2)}">{PHONE2}</a></li>
-      <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
       <li>Servicing Long Island</li>
       <li><a class="social" href="{FACEBOOK}" target="_blank" rel="noopener">{ICON['fb']}Follow us on Facebook</a></li></ul></div>
     <div><h2>Order &amp; pay</h2>
@@ -303,7 +301,6 @@ def build():
   <div class="contact-cards">
     <a href="{tel(PHONE1)}">{ICON['phone']}{PHONE1}</a>
     <a href="{tel(PHONE2)}">{ICON['phone']}{PHONE2}</a>
-    <a href="mailto:{EMAIL}">{ICON['mail']}{EMAIL}</a>
     <div>{ICON['pin']}Servicing Long Island</div>
     <a href="{FACEBOOK}" target="_blank" rel="noopener">{ICON['fb']}facebook.com/jiassweets</a>
   </div>

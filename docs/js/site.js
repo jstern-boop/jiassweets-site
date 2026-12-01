@@ -27,9 +27,9 @@
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
         const data = await res.json();
         if (data.success) { form.reset(); show('Thank you! Your message was sent. Jia will get back to you soon.'); }
-        else show('Sorry, something went wrong. Please call or email instead.');
+        else show('Sorry, something went wrong. Please call us instead.');
       } catch (e) {
-        show('Sorry, something went wrong. Please call or email instead.');
+        show('Sorry, something went wrong. Please call us instead.');
       }
       btnS.disabled = false;
     });
