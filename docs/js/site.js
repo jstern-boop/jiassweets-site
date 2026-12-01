@@ -10,15 +10,14 @@
     });
   }
 
-  // Contact form: sends through Web3Forms once the real key is in place
+  // Contact form: sends through Web3Forms once data-live="true" (set FORM_LIVE in tools/build.py)
   const form = document.getElementById('contact-form');
   if (form) {
     const msg = form.querySelector('.form-msg');
     const show = (t) => { msg.textContent = t; msg.classList.add('show'); };
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const key = form.querySelector('[name=access_key]').value;
-      if (key.indexOf('AT_LAUNCH') !== -1) {
+      if (form.dataset.live !== 'true') {
         show('Preview only: the form will be connected to Jia\'s email at launch.');
         return;
       }
