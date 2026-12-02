@@ -4,13 +4,14 @@ Island Pixel Studios. Keep this file with the site repo (gen.py was lost once)."
 import os, html
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'docs')
-VER = '6'          # bump after CSS/JS changes so phones reload
+VER = '7'          # bump after CSS/JS changes so phones reload
 NOINDEX = True     # True until launch
 
 PHONE1, PHONE2 = '631-278-1700', '631-839-0948'
 EMAIL = 'jiassweets@gmail.com'   # NOT shown on the site (Jason, Dec 1); contact form only
 WEB3FORMS_KEY = 'a25bf805-3401-400f-a1c9-fcb11a24a60d'  # Jia's Sweets - Contact form (public by design)
-FORM_LIVE = True   # True once jiassweets@gmail.com is verified in Web3Forms and set as the recipient
+FORM_LIVE = True
+PRODUCT_SHEET = '1f9yB8iWll8iGcXX-82vugMH5sM3VtIqL5I1HTj4Jioo'  # "Jia's Sweets – Products (website)" in Jason's Drive; must be 'Anyone with the link: Viewer'   # True once jiassweets@gmail.com is verified in Web3Forms and set as the recipient
 FACEBOOK = 'https://www.facebook.com/jiassweets'
 
 PRODUCTS = [
@@ -68,7 +69,7 @@ def page(fname, title, desc, body, current=None):
 <link rel="stylesheet" href="css/site.css?v={VER}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"Jia's Sweets","description":"Handcrafted fudge, party favors and gift boxes made by hand on Long Island.","url":"https://jiassweets.com/","telephone":"+1-{PHONE1}","areaServed":"Long Island, NY","image":"https://jiassweets.com/images/logo.png","sameAs":["{FACEBOOK}"]}}</script>
 </head>
-<body>
+<body data-sheet="{PRODUCT_SHEET}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
   <span class="phones">
@@ -130,7 +131,7 @@ def heading(kicker_pink, kicker_rest, title_html, center=True):
 def cards(items=PRODUCTS):
     out = []
     for slug, name, price, img in items:
-        out.append(f'''<article class="card">
+        out.append(f'''<article class="card" data-product="{slug}">
   <a class="pic" href="product-{slug}.html"><img src="images/{img}" alt="{e(name)}" loading="lazy" width="450" height="450"></a>
   <div class="body"><h3><a href="product-{slug}.html">{e(name)}</a></h3><span class="price">${price}</span>
   <a class="btn" href="product-{slug}.html">View &amp; order</a></div>
@@ -180,7 +181,7 @@ def build():
 <section class="features"><div class="wrap">{feats}</div></section>
 <section class="band"><div class="wrap">
   {heading("Explore our", "favorites", "Handcrafted <em>creations</em>")}
-  {cards()}
+  <div id="shop-grid">{cards()}</div>
   <p class="center" style="margin-top:30px"><a class="btn" href="products.html">View all products</a></p>
 </div></section>
 <section class="split band bg-blush"><div class="wrap">
@@ -215,7 +216,7 @@ def build():
     prods = f'''{banner("Products")}
 <section class="band"><div class="wrap">
   {heading("Explore our", "favorites", "Handcrafted <em>creations</em>")}
-  {cards()}
+  <div id="shop-grid">{cards()}</div>
 </div></section>
 {CALLOUT}'''
     page('products.html', "Products | Jia's Sweets", "Fudge, custom favors, event favors, gift boxes and seasonal treats from Jia's Sweets.", prods, 'products.html')
@@ -230,7 +231,7 @@ def build():
 </div></section>
 <section class="band bg-cream"><div class="wrap">
   {heading("Explore our", "favorites", "Handcrafted <em>creations</em>")}
-  {cards()}
+  <div id="shop-grid">{cards()}</div>
 </div></section>'''
     page('services.html', "Services | Jia's Sweets", "Custom fudge, party favors and gift boxes for weddings, showers, holidays and events on Long Island.", serv, 'services.html')
 
@@ -243,7 +244,7 @@ def build():
 </div></section>
 <section class="band bg-cream"><div class="wrap">
   {heading("Explore our", "favorites", "Handcrafted <em>creations</em>")}
-  {cards()}
+  <div id="shop-grid">{cards()}</div>
 </div></section>'''
     page('menu.html', "Menu | Jia's Sweets", "Jia's Sweets menu: chocolate, salted caramel and peanut butter fudge, favor boxes and gift boxes.", menu, 'menu.html')
 
@@ -311,13 +312,13 @@ def build():
     for slug, name, price, img in PRODUCTS:
         others = [p for p in PRODUCTS if p[0] != slug][:4]
         body = f'''<section class="banner" style="padding:28px 0"><div class="wrap"><p class="crumbs" style="margin:0"><a href="index.html">Home</a> / <a href="products.html">Products</a> / {e(name)}</p></div></section>
-<section class="product band"><div class="wrap">
+<section class="product band" data-product="{slug}"><div class="wrap">
   <img src="images/{img}" alt="{e(name)}" width="900" height="900">
   <div>
     <h1>{e(name)}</h1>
     <span class="price">${price}</span>
     {todo(BOX[slug], f"A short description of {name}: what's in it, sizes or flavors, how far ahead to order.")}
-    <p style="margin-top:22px"><a class="btn" href="contact.html">Order this</a></p>
+    <p style="margin-top:22px"><a class="btn order-btn" href="contact.html">Order this</a></p>
     <p class="order-note">Online payment with Square will be added here.</p>
   </div>
 </div></section>
