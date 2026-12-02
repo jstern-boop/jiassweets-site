@@ -137,10 +137,17 @@
     const url = 'https://docs.google.com/spreadsheets/d/' + SHEET + '/gviz/tq?tqx=out:csv&sheet=Products&headers=1&t=' + Date.now();
     fetch(url).then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then((text) => {
       const rows = parseCSV(text);
-      if (!rows.length || !/product/i.test(rows[0][0] || '')) return; // not the sheet (e.g. not shared yet)
+      if (!rows.length) return;
+      // Find columns by their titles, so columns can be added or moved in the sheet
+      const head = rows[0].map((h) => (h || '').trim().toLowerCase());
+      const col = (word) => head.findIndex((h) => h.startsWith(word));
+      const C = { name: col('product'), price: col('price'), status: col('status'),
+        desc: col('description'), photo: col('photo'), page: col('page') };
+      if (C.name < 0 || C.status < 0) return; // not the product sheet (e.g. not shared yet)
+      const get = (c, i) => (i < 0 ? '' : (c[i] || '').trim());
       const items = rows.slice(1).map((c) => ({
-        name: (c[0] || '').trim(), price: money(c[1]), status: statusOf(c[2]),
-        desc: (c[3] || '').trim(), photo: photoUrl(c[4]), page: (c[5] || '').trim()
+        name: get(c, C.name), price: money(get(c, C.price)), status: statusOf(get(c, C.status)),
+        desc: get(c, C.desc), photo: photoUrl(get(c, C.photo)), page: get(c, C.page)
       })).filter((p) => p.name);
       const byPage = {};
       items.forEach((p) => { if (p.page) byPage[p.page] = p; });
